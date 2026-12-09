@@ -1,7 +1,165 @@
-HTML 
+function diagnose(){
 
-Q1 AIツールを使っていますか？　
+let total=0;
 
-はい　
+for(let i=1;i<=10;i++){
 
-いいえ
+let selected=document.querySelector(
+'input[name="q'+i+'"]:checked'
+);
+
+if(!selected){
+alert('全て回答してください');
+return;
+}
+
+total += Number(selected.value);
+}
+
+const aiScore =
+(Number(document.querySelector('input[name="q1"]:checked').value)
++
+Number(document.querySelector('input[name="q2"]:checked').value))
+*12.5;
+
+const learningScore =
+(Number(document.querySelector('input[name="q3"]:checked').value)
++
+Number(document.querySelector('input[name="q10"]:checked').value))
+*12.5;
+
+const problemScore =
+(Number(document.querySelector('input[name="q4"]:checked').value)
++
+Number(document.querySelector('input[name="q9"]:checked').value))
+*12.5;
+
+const teamworkScore =
+(Number(document.querySelector('input[name="q6"]:checked').value)
++
+Number(document.querySelector('input[name="q8"]:checked').value))
+*12.5;
+
+const flexibilityScore =
+(Number(document.querySelector('input[name="q5"]:checked').value)
++
+Number(document.querySelector('input[name="q7"]:checked').value))
+*12.5;
+
+let rank='';
+let comment='';
+
+if(total>=36){
+rank='S';
+comment='AI時代への適応力が非常に高い状態です。';
+}
+else if(total>=31){
+rank='A';
+comment='2030〜2035年の社会変化に十分適応できる可能性があります。';
+}
+else if(total>=25){
+rank='B';
+comment='平均以上の適応力があります。';
+}
+else if(total>=19){
+rank='C';
+comment='適応可能ですが改善余地があります。';
+}
+else{
+rank='D';
+comment='まずはAI活用と学習習慣の形成から始めましょう。';
+}
+
+document.getElementById('result').style.display='block';
+
+document.getElementById('result').innerHTML =
+
+'<h2>診断結果</h2>'+
+
+'<h1>'+total+'/40点</h1>'+
+
+'<h2>AI時代適応指数</h2>'+
+
+'<h3>ランク '+rank+'</h3>'+
+
+'<p>'+comment+'</p>'+
+
+'<hr>'+
+
+'<h3>項目別スコア</h3>'+
+
+'<table border="1" cellpadding="8">'+
+'<tr><th>項目</th><th>スコア</th></tr>'+
+
+'<tr><td>AI活用力</td><td>'+aiScore+'点</td></tr>'+
+
+'<tr><td>学習適応力</td><td>'+learningScore+'点</td></tr>'+
+
+'<tr><td>問題発見力</td><td>'+problemScore+'点</td></tr>'+
+
+'<tr><td>協働力</td><td>'+teamworkScore+'点</td></tr>'+
+
+'<tr><td>変化受容力</td><td>'+flexibilityScore+'点</td></tr>'+
+
+'</table>'+
+
+'<hr>'+
+
+'<h3>評価理由</h3>'+
+
+'<p><b>AI活用力</b><br>'+
+(aiScore>=75
+?'AIとの協働を既に実践しています。'
+:'AI活用の習慣化に伸びしろがあります。')
++'</p>'+
+
+'<p><b>学習適応力</b><br>'+
+(learningScore>=75
+?'継続学習の習慣があります。'
+:'新しい知識への投資を増やす余地があります。')
++'</p>'+
+
+'<p><b>問題発見力</b><br>'+
+(problemScore>=75
+?'改善機会を発見する力があります。'
+:'問題設定力を意識すると成長できます。')
++'</p>'+
+
+'<p><b>協働力</b><br>'+
+(teamworkScore>=75
+?'人的ネットワークが強みです。'
+:'異業種との交流が有効です。')
++'</p>'+
+
+'<p><b>変化受容力</b><br>'+
+(flexibilityScore>=75
+?'未来変化に柔軟です。'
+:'変化に慣れる経験を増やしましょう。')
++'</p>'+
+
+'<hr>'+
+
+'<h3>2035年シナリオ分析</h3>'+
+
+'<p>AI高度化社会適応度：'+Math.round(total/40*100)+'%</p>'+
+
+'<p>人的価値重視社会適応度：'+Math.min(Math.round(total/40*100)+5,100)+'%</p>'+
+
+'<p>分散型経済社会適応度：'+Math.max(Math.round(total/40*100)-8,0)+'%</p>'+
+
+'<hr>'+
+
+'<h3>推奨アクション</h3>'+
+
+'<ul>'+
+
+'<li>Copilotを週3回利用する</li>'+
+
+'<li>AI活用の業務改善を1件実施する</li>'+
+
+'<li>新しいスキルを1つ学習する</li>'+
+
+'<li>SNSやブログで月2回発信する</li>'+
+
+'</ul>';
+}
